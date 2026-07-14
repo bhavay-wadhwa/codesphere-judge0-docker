@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:13
+    container_name: judge0_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: judge0
+      POSTGRES_USER: judge0
+      POSTGRES_PASSWORD: judge0
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  judge0:
+    image: judge0/judge0:latest
+    container_name: judge0_api
+    restart: always
+    ports:
+      - "2358:2358"
+    environment:
+      JUDGE0_HEALTHCHECK_WORKERS_COUNT: 1
+      JUDGE0_MAX_WORKERS: 1
+      JUDGE0_RUN_WORKERS_COUNT: 1
+      DATABASE_URL: postgresql://judge0:judge0@postgres:5432/judge0
+    depends_on:
+      - postgres
+    volumes:
+      - judge0_data:/var/lib/judge0
+
+volumes:
+  postgres_data:
+  judge0_data:

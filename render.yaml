@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: judge0-ce
+    runtime: docker
+    plan: free
+    region: oregon
+    numInstances: 1
+    docker:
+      file: Dockerfile
+    ports:
+      - port: 2358
+        protocol: HTTP
+    envVars:
+      - key: JUDGE0_HEALTHCHECK_WORKERS_COUNT
+        value: "1"
+      - key: JUDGE0_MAX_WORKERS
+        value: "1"
+      - key: JUDGE0_RUN_WORKERS_COUNT
+        value: "1"
+    autoDeploy: false
